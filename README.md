@@ -22,7 +22,7 @@ There are two ways to use AntonCoins:
   **[AntonCoins - Step-by-Step Guide](https://a57s.github.io/AntonCoins)**
 
 - Follow the instructions to add the bookmarklet to your browser.
-- Then, go to [anton.app](https://anton.app), log in to the account that should receive the coins, and click the bookmarklet.
+- Then, go to [anton.app](https://anton.app), log in to the account that should receive the coins once clicked on the bookmarklet.
 
 ---
 
