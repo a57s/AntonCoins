@@ -26,9 +26,12 @@ There are two ways to use AntonCoins:
 
 ---
 
-## [!!!] Important Notice
+### [!!!] Important Notice
 
-### Be aware that you **cannot remove the coins** once they have been added, as I haven't found a script to remove coins yet.
+Be aware that you **cannot remove the coins** once they have been added, as I haven't found a script to remove coins yet.
+
+---
+
 Not affiliated with Anton.app - for educational purposes only.
 
 **Made by NyveX**
