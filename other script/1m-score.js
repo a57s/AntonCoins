@@ -1,3 +1,4 @@
+// fixed - Shadow bans you from leaderboards
 (() => {
   const input = prompt("Score:");
   if (!input) return;
