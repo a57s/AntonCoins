@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101014">
+
 <title>AntonCoins - Step by Step Guide</title>
 
 <style>
@@ -111,6 +112,7 @@ h1 {
 }
 
 .bookmark-link {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -136,6 +138,17 @@ h1 {
 
 .bookmark-link:active {
     cursor: grabbing;
+}
+
+.hidden-bookmark-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 .copy-btn {
@@ -210,14 +223,21 @@ footer {
         <a id="bookmark-link"
            class="bookmark-link"
            href="#"
-           draggable="true">
+           draggable="true"
+           aria-label="Drag me!">
+
+            <span class="hidden-bookmark-name">
+                AntonCoins Hack
+            </span>
+
             <svg width="17" height="17" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor"
                  stroke-width="1.8" stroke-linecap="round"
                  stroke-linejoin="round">
                 <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"/>
             </svg>
-            Drag me!
+
+            <span>Drag me!</span>
         </a>
 
         <button class="copy-btn" id="copy-button">
@@ -235,14 +255,22 @@ footer {
 <script>
 const ua = navigator.userAgent;
 
-const isIOS =
-    /iPhone|iPad|iPod/.test(ua) ||
+const isIPhone = /iPhone|iPod/.test(ua);
+
+const isIPad =
+    /iPad/.test(ua) ||
     (navigator.platform === 'MacIntel' &&
      navigator.maxTouchPoints > 1);
 
-const isMac = /Macintosh/.test(ua) && !isIOS;
+const isIOS = isIPhone || isIPad;
+
+const isMac = /Macintosh/.test(ua) && !isIPad;
 
 const isFirefox = /Firefox\//.test(ua);
+
+const isSafari =
+    /Safari\//.test(ua) &&
+    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(ua);
 
 const code =
 'javascript:(()=>{addCoins=a=>typeof log!="undefined"&&log!==null?log.log({event:"adjustCoins",value:a}):void 0;addCoins("1"+"0".repeat(750))})()';
@@ -251,18 +279,23 @@ const steps = document.getElementById('steps');
 const title = document.getElementById('instruction-title');
 const description = document.getElementById('instruction-description');
 const link = document.getElementById('bookmark-link');
+const copyButton = document.getElementById('copy-button');
 
 link.href = code;
+link.draggable = true;
 
-// Set the bookmark name in browsers that honor the download attribute.
-// Note: bookmark drag-and-drop naming is ultimately controlled by the browser.
-link.title = 'AntonCoins Hack';
-
+// Drag-and-drop data
 link.addEventListener('dragstart', (event) => {
+    if (!event.dataTransfer) return;
+
     event.dataTransfer.setData('text/uri-list', code);
-    event.dataTransfer.setData('text/plain', code);
-    event.dataTransfer.setData('text/html',
-        '<a href="' + code + '">AntonCoins Hack</a>');
+    event.dataTransfer.setData('text/plain', 'AntonCoins Hack');
+
+    event.dataTransfer.setData(
+        'text/html',
+        '<a href="' + code + '">AntonCoins Hack</a>'
+    );
+
     event.dataTransfer.effectAllowed = 'copy';
 });
 
@@ -275,9 +308,10 @@ function setSteps(items) {
     `).join('');
 }
 
-// iPhone / iPad
-if (isIOS) {
-    title.textContent = 'Install on iPhone / iPad';
+// iPhone
+if (isIPhone) {
+
+    title.textContent = 'Install on iPhone';
 
     description.textContent =
         'Save this page first, then replace its address with the bookmarklet code.';
@@ -293,23 +327,44 @@ if (isIOS) {
     link.hidden = true;
 }
 
-// Mac (including Safari)
-else if (isMac) {
+// iPad
+else if (isIPad) {
+
+    title.textContent = 'Install on iPad';
+
+    description.textContent =
+        'Drag the bookmarklet into your Safari bookmarks or use the manual method.';
+
+    setSteps([
+        'Open Safari and make sure the Bookmarks Bar is visible.',
+        'Try dragging the "Drag me!" link below into your Bookmarks Bar.',
+        'If dragging is unavailable, tap Copy bookmarklet code.',
+        'Create a new bookmark, edit its URL and paste the copied code.',
+        'Name it "AntonCoins Hack" and save it.'
+    ]);
+
+    link.hidden = false;
+}
+
+// Mac / Safari
+else if (isMac || isSafari) {
+
     title.textContent = 'Install on Mac';
 
     description.textContent =
-        'Drag the bookmarklet into your bookmarks bar.';
+        'Drag the bookmarklet into your Safari bookmarks bar.';
 
     setSteps([
         'Make sure your bookmarks bar is visible.',
         'Drag the "Drag me!" link below into your bookmarks bar.',
-        'The bookmark will contain the AntonCoins JavaScript code.',
-        'If necessary, rename it to "AntonCoins Hack".'
+        'The bookmark contains the JavaScript code.',
+        'Rename it to "AntonCoins Hack" if necessary.'
     ]);
 }
 
 // Firefox
 else if (isFirefox) {
+
     title.textContent = 'Install on Firefox';
 
     description.textContent =
@@ -325,6 +380,7 @@ else if (isFirefox) {
 
 // Other desktop browsers
 else {
+
     title.textContent = 'Install on your browser';
 
     description.textContent =
@@ -338,22 +394,25 @@ else {
     ]);
 }
 
-// Copy code
-document.getElementById('copy-button').addEventListener('click', async () => {
+// Copy bookmarklet
+copyButton.addEventListener('click', async () => {
+
     try {
         await navigator.clipboard.writeText(code);
-        document.getElementById('copy-button').textContent =
-            'Copied successfully';
+
+        copyButton.textContent = 'Copied successfully';
+
     } catch (e) {
+
         const input = document.createElement('textarea');
+
         input.value = code;
         document.body.appendChild(input);
         input.select();
         document.execCommand('copy');
         input.remove();
 
-        document.getElementById('copy-button').textContent =
-            'Copied successfully';
+        copyButton.textContent = 'Copied successfully';
     }
 });
 </script>
