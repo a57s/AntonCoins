@@ -17,7 +17,7 @@ There are two ways to use AntonCoins:
 - Open `AntonCoins.js` to get the bookmarklet code.
 - Alternatively, visit the installation page:
 
-  **[AntonCoins – Step by Step Guide](https://a57s.github.io/AntonCoins)**
+  **[AntonCoins - Step by Step Guide](https://a57s.github.io/AntonCoins)**
 
 - Follow the instructions to add the bookmarklet to your browser.
 
