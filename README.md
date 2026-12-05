@@ -26,7 +26,7 @@ There are two ways to use AntonCoins:
 
 ---
 
-### [!!!] Important Notice
+### <span style="color: red;">[!!!]</span> Important Notice
 
 Be aware that you **cannot remove the coins** once they have been added, as I haven't found a script to remove coins yet.
 
