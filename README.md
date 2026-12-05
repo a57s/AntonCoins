@@ -32,6 +32,8 @@ There are two ways to use AntonCoins:
 
 [Script](other%20script/1m-score.js)
 
+<img width="476" height="51" alt="grafik" src="https://github.com/user-attachments/assets/a11ef622-4251-4d95-b3e2-9e15ff87cd4c" />
+
 
 ### ANTON Sports: Long Jump
 
@@ -45,6 +47,7 @@ There are two ways to use AntonCoins:
 [Tower Builder](other%20script/Tower%20Builder.js)
 
 <img width="480" height="873" alt="grafik" src="https://github.com/user-attachments/assets/4286c2ce-1b51-4d62-9878-e4817b7227e3" />
+
 
 ---
 
