@@ -5,8 +5,35 @@
   const target = parseInt(input, 10);
   if (isNaN(target)) return;
 
-  let app = null;
+  let start = Date.now();
 
+  const origSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function(body) {
+    if (typeof body === 'string' && body.includes('latestUserScore')) {
+      try {
+        const data = JSON.parse(body);
+        if (data.params && data.params.latestUserScore !== undefined) {
+          const score = data.params.latestUserScore;
+          const time = (Date.now() - start) / 1000;
+          const mult = target / score;
+          
+          data.params.latestUserScore = target;
+          data.params.playedTime = time * mult;
+          
+          if (data.params.firstBlockLength) data.params.firstBlockLength *= mult;
+          if (data.params.userBlockLength) data.params.userBlockLength *= mult;
+          if (data.params.lastBlockLength) data.params.lastBlockLength *= mult;
+
+          body = JSON.stringify(data);
+          console.log("real:", score, "fake:", target);
+          console.log("time:", time.toFixed(1), "->", (time * mult).toFixed(1));
+        }
+      } catch (e) {}
+    }
+    return origSend.call(this, body);
+  };
+
+  let app = null;
   const find = (o, d = 0) => {
     if (!o || typeof o !== 'object' || d > 6 || app) return;
     if (o.highscore && typeof o.highscore.score === 'function') {
@@ -23,11 +50,6 @@
   find(window.app);
 
   if (app) {
-    const orig = app.highscore.score;
-    app.highscore.score = function(s, data) {
-      console.log("orig:", s, "fake:", target);
-      return orig.call(this, target, data);
-    };
     console.log("ready");
   } else {
     console.log("not found, start game first");
