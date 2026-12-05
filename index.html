@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#09090f">
-<title>Bookmark installieren</title>
+<title>Install Bookmarklet</title>
 
 <style>
 * {
@@ -29,7 +29,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 430px;
+    max-width: 440px;
     text-align: center;
     animation: appear .7s ease;
 }
@@ -57,7 +57,7 @@ h1 {
     color: #9999ae;
     font-size: 15px;
     line-height: 1.6;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .card {
@@ -113,8 +113,38 @@ h1 {
     padding-top: 4px;
 }
 
-.hint {
+.bookmark-link {
+    display: block;
     margin-top: 22px;
+    padding: 16px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #6865ff, #4945d6);
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    font-weight: 650;
+    cursor: grab;
+    box-shadow: 0 8px 25px #514cff35;
+}
+
+.bookmark-link:active {
+    cursor: grabbing;
+}
+
+.copy-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid #41415a;
+    border-radius: 12px;
+    background: #252535;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.hint {
+    margin-top: 20px;
     background: #24234a;
     border: 1px solid #5552b5;
     border-radius: 15px;
@@ -123,7 +153,6 @@ h1 {
     font-size: 14px;
     line-height: 1.6;
     cursor: pointer;
-    animation: appear .4s ease;
 }
 
 .hint strong {
@@ -163,29 +192,41 @@ footer {
 
     <div class="logo">🔖</div>
 
-    <h1>Bookmark installieren</h1>
+    <h1>Install Bookmarklet</h1>
 
     <p class="subtitle">
-        Speichere diese Seite in deinen Lesezeichen,
-        damit du jederzeit darauf zugreifen kannst.
+        Add the bookmarklet to your browser
+        to access it whenever you need it.
     </p>
 
     <div class="card">
-        <h2>So funktioniert's</h2>
+        <h2 id="instruction-title">Installation instructions</h2>
 
-        <p>Folge den Schritten für dein Gerät:</p>
+        <p id="instruction-description">
+            Follow the steps below to install your bookmarklet.
+        </p>
 
         <div class="steps" id="steps"></div>
+
+        <a id="bookmark-link"
+           class="bookmark-link"
+           href="#">
+            🔖 Drag me to your bookmarks bar
+        </a>
+
+        <button class="copy-btn" id="copy-button">
+            Copy Bookmarklet Code
+        </button>
     </div>
 
     <div id="bookmark-hint" class="hint" hidden>
-        <strong>💡 Kleiner Tipp</strong>
+        <strong>💡 Quick tip</strong>
         <span id="hint-text"></span>
-        <small>Tippe hier, um den Hinweis zu schließen.</small>
+        <small>Click to dismiss</small>
     </div>
 
     <footer>
-        Bookmark Installation · Einfach & schnell
+        Bookmarklet Installer · Simple & Fast
     </footer>
 
 </div>
@@ -193,62 +234,173 @@ footer {
 <script>
 const ua = navigator.userAgent;
 
-const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+const isIOS =
+    /iPhone|iPad|iPod/.test(ua) ||
     (navigator.platform === 'MacIntel' &&
      navigator.maxTouchPoints > 1);
 
 const isMac = /Macintosh/.test(ua) && !isIOS;
 
+const isFirefox = /Firefox\//.test(ua);
+
+const isSafari =
+    /Safari\//.test(ua) &&
+    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(ua);
+
+const isDesktop = !isIOS;
+
+const code =
+'javascript:(()=>{addCoins=a=>typeof log!="undefined"&&log!==null?log.log({event:"adjustCoins",value:a}):void 0;addCoins("1"+"0".repeat(750))})()';
+
 const steps = document.getElementById('steps');
-
-let instructions = [];
-
-if (isIOS) {
-    instructions = [
-        'Tippe unten in Safari auf das Teilen-Symbol.',
-        'Wähle „Lesezeichen hinzufügen“.',
-        'Bestätige mit „Sichern“.'
-    ];
-} else if (isMac) {
-    instructions = [
-        'Drücke ⌘ + D auf deiner Tastatur.',
-        'Wähle einen Namen für das Lesezeichen.',
-        'Klicke auf „Hinzufügen“.'
-    ];
-} else {
-    instructions = [
-        'Öffne das Menü deines Browsers.',
-        'Wähle „Lesezeichen hinzufügen“.',
-        'Bestätige das Speichern.'
-    ];
-}
-
-steps.innerHTML = instructions.map((step, index) => `
-    <div class="step">
-        <div class="number">${index + 1}</div>
-        <div class="step-text">${step}</div>
-    </div>
-`).join('');
-
+const title = document.getElementById('instruction-title');
+const description = document.getElementById('instruction-description');
+const link = document.getElementById('bookmark-link');
 const hint = document.getElementById('bookmark-hint');
 const hintText = document.getElementById('hint-text');
 
-if (!localStorage.getItem('bookmarkHintDismissed')) {
-    if (isIOS) {
-        hintText.textContent =
-            'Tippe auf „Teilen“ und dann auf „Lesezeichen hinzufügen“.';
-        hint.hidden = false;
-    } else if (isMac) {
-        hintText.textContent =
-            'Drücke ⌘ + D, um diese Seite als Lesezeichen zu speichern.';
-        hint.hidden = false;
-    }
+link.href = code;
+
+function setSteps(items) {
+    steps.innerHTML = items.map((item, i) => `
+        <div class="step">
+            <div class="number">${i + 1}</div>
+            <div class="step-text">${item}</div>
+        </div>
+    `).join('');
 }
 
+// iPhone / iPad
+if (isIOS) {
+    title.textContent = 'Install on iPhone / iPad';
+
+    description.textContent =
+        'Save this page first, then replace its address with the bookmarklet code.';
+
+    steps.innerHTML = `
+        <div class="step">
+            <div class="number">1</div>
+            <div class="step-text">
+                Tap the Share button in Safari.
+            </div>
+        </div>
+        <div class="step">
+            <div class="number">2</div>
+            <div class="step-text">
+                Select "Add Bookmark" and tap Save.
+            </div>
+        </div>
+        <div class="step">
+            <div class="number">3</div>
+            <div class="step-text">
+                Open Safari Bookmarks and tap Edit.
+            </div>
+        </div>
+        <div class="step">
+            <div class="number">4</div>
+            <div class="step-text">
+                Select the bookmark you just created.
+                Replace its URL with the copied JavaScript code.
+            </div>
+        </div>
+        <div class="step">
+            <div class="number">5</div>
+            <div class="step-text">
+                Tap Done to save your bookmarklet.
+            </div>
+        </div>
+    `;
+
+    link.hidden = true;
+
+    hintText.textContent =
+        'Tap Share, then Add Bookmark. Remember to replace the saved URL with the bookmarklet code!';
+    hint.hidden = false;
+}
+
+// Mac
+else if (isMac) {
+    title.textContent = 'Install on Mac';
+
+    description.textContent =
+        'Save the bookmarklet directly to your Safari bookmarks or drag it to your bookmarks bar.';
+
+    setSteps([
+        'Drag the purple bookmarklet link below into your bookmarks bar.',
+        'Alternatively, copy the code and create a new bookmark manually.',
+        'Save it and give it a name.'
+    ]);
+
+    hintText.textContent =
+        'In Safari, press ⌘ + D to bookmark this page. For the JavaScript bookmarklet, use the purple link below.';
+    hint.hidden = false;
+}
+
+// Firefox
+else if (isFirefox) {
+    title.textContent = 'Install on Firefox';
+
+    description.textContent =
+        'The quickest way is to drag the bookmarklet directly into your bookmarks toolbar.';
+
+    setSteps([
+        'Press Ctrl + Shift + B if your bookmarks toolbar is hidden.',
+        'Drag the purple bookmarklet link below onto the bookmarks toolbar.',
+        'Release it to save your bookmarklet.'
+    ]);
+
+    hintText.textContent =
+        'You can also right-click the bookmarks toolbar and choose Add Bookmark, then paste the JavaScript code into the Location field.';
+    hint.hidden = false;
+}
+
+// Other desktop browsers
+else {
+    title.textContent = 'Install on your browser';
+
+    description.textContent =
+        'Drag the bookmarklet into your bookmarks bar or create a bookmark manually.';
+
+    setSteps([
+        'Make sure your bookmarks toolbar is visible.',
+        'Drag the purple bookmarklet link below into the toolbar.',
+        'Release it to save the bookmarklet.'
+    ]);
+
+    hintText.textContent =
+        'You can usually show the bookmarks bar with Ctrl + Shift + B (Windows/Linux) or Cmd + Shift + B (Mac).';
+    hint.hidden = false;
+}
+
+// Copy code
+document.getElementById('copy-button').addEventListener('click', async () => {
+    try {
+        await navigator.clipboard.writeText(code);
+        document.getElementById('copy-button').textContent =
+            '✓ Copied successfully!';
+    } catch (e) {
+        const input = document.createElement('textarea');
+        input.value = code;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        input.remove();
+
+        document.getElementById('copy-button').textContent =
+            '✓ Copied!';
+    }
+});
+
+// Dismiss hint
 hint.addEventListener('click', () => {
     hint.hidden = true;
     localStorage.setItem('bookmarkHintDismissed', '1');
 });
+
+// Hide previously dismissed hint
+if (localStorage.getItem('bookmarkHintDismissed')) {
+    hint.hidden = true;
+}
 </script>
 
 </body>
