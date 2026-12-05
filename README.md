@@ -11,7 +11,7 @@ There are two ways to use AntonCoins:
 **1. Developer Console**
 - Open [anton.app](https://anton.app).
 - Open the Developer Console (`F12`).
-- Paste and execute the JavaScript code.
+- Paste and execute the JavaScript code from `AntonCoins.js`.
 
 **2. Bookmarklet**
 - Open `AntonCoins.js` to get the bookmarklet code.
