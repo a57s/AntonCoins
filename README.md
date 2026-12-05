@@ -28,6 +28,11 @@ There are two ways to use AntonCoins:
 
 # Leaderboard Scripts
 
+### Get 1.000.000 Score in every game
+
+[Script](other%20script/1m-score.js)
+
+
 ### ANTON Sports: Long Jump
 
 [ANTON Sports: Long Jump](other%20script/ANTON%20Sports%3A%20Long%20Jump.js)
