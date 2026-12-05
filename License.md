@@ -58,7 +58,7 @@ That's all!
 
 
 Example:
-```<!--
+<!--
     Original Creator: NyveX
     Original Repository: https://github.com/a57s/AntonCoins
--->```
+-->
