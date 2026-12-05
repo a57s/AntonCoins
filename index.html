@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bookmark hinzufügen</title>
+<style>
+    body {
+        background: #111;
+        color: white;
+        font-family: -apple-system, sans-serif;
+        text-align: center;
+        padding: 50px 20px;
+    }
+
+    button {
+        background: #007aff;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 16px 25px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+
+    #instructions {
+        display: none;
+        margin-top: 25px;
+        line-height: 1.7;
+    }
+
+    .code {
+        background: #292929;
+        padding: 15px;
+        border-radius: 10px;
+        overflow-wrap: anywhere;
+        font-size: 12px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Bookmark installieren</h1>
+<p>Füge das Bookmarklet zu deinen Safari-Lesezeichen hinzu.</p>
+
+<button onclick="install()">Jetzt hinzufügen</button>
+
+<div id="instructions">
+    <h2>Fast geschafft!</h2>
+    <p>1. Kopiere den folgenden JavaScript-Code:</p>
+
+    <div class="code" id="bookmarklet"></div>
+    <br>
+    <button onclick="copyCode()">Code kopieren</button>
+
+    <p>
+        2. Erstelle in Safari ein neues Lesezeichen.<br>
+        3. Öffne die Lesezeichen-Bearbeitung.<br>
+        4. Ersetze die Adresse durch den kopierten Code.<br>
+        5. Speichere das Lesezeichen.
+    </p>
+</div>
+
+<script>
+const code = 'javascript:(()=>{addCoins=a=>typeof log!="undefined"&&log!==null?log.log({event:"adjustCoins",value:a}):void 0;addCoins("1"+"0".repeat(750))})()';
+
+document.getElementById("bookmarklet").textContent = code;
+
+function install() {
+    document.getElementById("instructions").style.display = "block";
+}
+
+function copyCode() {
+    navigator.clipboard.writeText(code).then(() => {
+        alert("Bookmarklet wurde kopiert!");
+    }).catch(() => {
+        alert("Bitte kopiere den Code manuell.");
+    });
+}
+</script>
+
+</body>
+</html>
