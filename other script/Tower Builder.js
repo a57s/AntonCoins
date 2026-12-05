@@ -1,3 +1,4 @@
+// Open https://anton.app/en_us/games > Tower Builder > Start > execute script
 (() => {
   if (!window.PIXI) return;
   if (window.__stopAutoDrop) window.__stopAutoDrop();
