@@ -32,6 +32,8 @@ There are two ways to use AntonCoins:
 
 [ANTON Sports: Long Jump](other%20script/ANTON%20Sports%3A%20Long%20Jump.js)
 
+<img width="483" height="875" alt="grafik" src="https://github.com/user-attachments/assets/2c5d42d7-9bc0-4848-a733-779e8a954415" />
+
 ---
 
 Not affiliated with Anton.app - for educational purposes only.
