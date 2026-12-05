@@ -1,4 +1,4 @@
-// Open https://anton.app/en_us/games > ANTON Sports: Long Jump > Start > Keep clicking until the character appears on screen (no pop-ups - Standing still).
+// Open https://anton.app/en_us/games > ANTON Sports: Long Jump > Start > Keep clicking until the character appears on screen (no pop-ups - Standing still) > execute script
 const interval = setInterval(() => {
     document.dispatchEvent(new KeyboardEvent("keydown", {
         key: " ",
