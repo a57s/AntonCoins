@@ -26,6 +26,14 @@ There are two ways to use AntonCoins:
 
 ---
 
+## Leaderboard Scripts
+
+### ANTON Sports: Long Jump
+
+[ANTON Sports: Long Jump](other%20script/ANTON%20Sports%3A%20Long%20Jump.js)
+
+---
+
 ### <span style="color: red;">[!!!]</span> Important Notice
 
 Be aware that you **cannot remove the coins** once they have been added, as I haven't found a script to remove coins yet.
