@@ -28,7 +28,7 @@ There are two ways to use AntonCoins:
 
 # Leaderboard Scripts
 
-### Get 1.000.000 Score in every game
+### Get any Score in every game
 
 [Script](other%20script/1m-score.js)
 
