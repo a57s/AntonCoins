@@ -34,6 +34,13 @@ There are two ways to use AntonCoins:
 
 <img width="483" height="875" alt="grafik" src="https://github.com/user-attachments/assets/2c5d42d7-9bc0-4848-a733-779e8a954415" />
 
+
+### Tower Builder
+
+[Tower Builder](other%20script/Tower%20Builder.js)
+
+<img width="480" height="873" alt="grafik" src="https://github.com/user-attachments/assets/4286c2ce-1b51-4d62-9878-e4817b7227e3" />
+
 ---
 
 Not affiliated with Anton.app - for educational purposes only.
