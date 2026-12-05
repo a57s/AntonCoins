@@ -3,81 +3,252 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bookmark hinzufügen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090f">
+<title>Bookmark installieren</title>
+
 <style>
-    body {
-        background: #111;
-        color: white;
-        font-family: -apple-system, sans-serif;
-        text-align: center;
-        padding: 50px 20px;
-    }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-    button {
-        background: #007aff;
-        color: white;
-        border: none;
-        border-radius: 12px;
-        padding: 16px 25px;
-        font-size: 17px;
-        cursor: pointer;
-    }
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, #22234a 0%, transparent 60%),
+        #09090f;
+    color: white;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    padding: 24px;
+}
 
-    #instructions {
-        display: none;
-        margin-top: 25px;
-        line-height: 1.7;
-    }
+.container {
+    width: 100%;
+    max-width: 430px;
+    text-align: center;
+    animation: appear .7s ease;
+}
 
-    .code {
-        background: #292929;
-        padding: 15px;
-        border-radius: 10px;
-        overflow-wrap: anywhere;
-        font-size: 12px;
+.logo {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 25px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #7774ff, #4440db);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    box-shadow: 0 10px 40px #514cff55;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #9999ae;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.card {
+    background: #171721;
+    border: 1px solid #30303e;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: left;
+    box-shadow: 0 20px 70px #0005;
+}
+
+.card h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #aaaabc;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.steps {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.number {
+    min-width: 29px;
+    height: 29px;
+    border-radius: 9px;
+    background: #3432a0;
+    color: #aaa8ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.step-text {
+    color: #d5d5e1;
+    font-size: 14px;
+    line-height: 1.6;
+    padding-top: 4px;
+}
+
+.hint {
+    margin-top: 22px;
+    background: #24234a;
+    border: 1px solid #5552b5;
+    border-radius: 15px;
+    padding: 17px;
+    color: #d6d5ff;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+    animation: appear .4s ease;
+}
+
+.hint strong {
+    display: block;
+    margin-bottom: 5px;
+    color: white;
+}
+
+.hint small {
+    display: block;
+    margin-top: 8px;
+    color: #aaa8e9;
+}
+
+footer {
+    color: #626274;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
     }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 </style>
 </head>
+
 <body>
 
-<h1>Bookmark installieren</h1>
-<p>Füge das Bookmarklet zu deinen Safari-Lesezeichen hinzu.</p>
+<div class="container">
 
-<button onclick="install()">Jetzt hinzufügen</button>
+    <div class="logo">🔖</div>
 
-<div id="instructions">
-    <h2>Fast geschafft!</h2>
-    <p>1. Kopiere den folgenden JavaScript-Code:</p>
+    <h1>Bookmark installieren</h1>
 
-    <div class="code" id="bookmarklet"></div>
-    <br>
-    <button onclick="copyCode()">Code kopieren</button>
-
-    <p>
-        2. Erstelle in Safari ein neues Lesezeichen.<br>
-        3. Öffne die Lesezeichen-Bearbeitung.<br>
-        4. Ersetze die Adresse durch den kopierten Code.<br>
-        5. Speichere das Lesezeichen.
+    <p class="subtitle">
+        Speichere diese Seite in deinen Lesezeichen,
+        damit du jederzeit darauf zugreifen kannst.
     </p>
+
+    <div class="card">
+        <h2>So funktioniert's</h2>
+
+        <p>Folge den Schritten für dein Gerät:</p>
+
+        <div class="steps" id="steps"></div>
+    </div>
+
+    <div id="bookmark-hint" class="hint" hidden>
+        <strong>💡 Kleiner Tipp</strong>
+        <span id="hint-text"></span>
+        <small>Tippe hier, um den Hinweis zu schließen.</small>
+    </div>
+
+    <footer>
+        Bookmark Installation · Einfach & schnell
+    </footer>
+
 </div>
 
 <script>
-const code = 'javascript:(()=>{addCoins=a=>typeof log!="undefined"&&log!==null?log.log({event:"adjustCoins",value:a}):void 0;addCoins("1"+"0".repeat(750))})()';
+const ua = navigator.userAgent;
 
-document.getElementById("bookmarklet").textContent = code;
+const isIOS = /iPhone|iPad|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' &&
+     navigator.maxTouchPoints > 1);
 
-function install() {
-    document.getElementById("instructions").style.display = "block";
+const isMac = /Macintosh/.test(ua) && !isIOS;
+
+const steps = document.getElementById('steps');
+
+let instructions = [];
+
+if (isIOS) {
+    instructions = [
+        'Tippe unten in Safari auf das Teilen-Symbol.',
+        'Wähle „Lesezeichen hinzufügen“.',
+        'Bestätige mit „Sichern“.'
+    ];
+} else if (isMac) {
+    instructions = [
+        'Drücke ⌘ + D auf deiner Tastatur.',
+        'Wähle einen Namen für das Lesezeichen.',
+        'Klicke auf „Hinzufügen“.'
+    ];
+} else {
+    instructions = [
+        'Öffne das Menü deines Browsers.',
+        'Wähle „Lesezeichen hinzufügen“.',
+        'Bestätige das Speichern.'
+    ];
 }
 
-function copyCode() {
-    navigator.clipboard.writeText(code).then(() => {
-        alert("Bookmarklet wurde kopiert!");
-    }).catch(() => {
-        alert("Bitte kopiere den Code manuell.");
-    });
+steps.innerHTML = instructions.map((step, index) => `
+    <div class="step">
+        <div class="number">${index + 1}</div>
+        <div class="step-text">${step}</div>
+    </div>
+`).join('');
+
+const hint = document.getElementById('bookmark-hint');
+const hintText = document.getElementById('hint-text');
+
+if (!localStorage.getItem('bookmarkHintDismissed')) {
+    if (isIOS) {
+        hintText.textContent =
+            'Tippe auf „Teilen“ und dann auf „Lesezeichen hinzufügen“.';
+        hint.hidden = false;
+    } else if (isMac) {
+        hintText.textContent =
+            'Drücke ⌘ + D, um diese Seite als Lesezeichen zu speichern.';
+        hint.hidden = false;
+    }
 }
+
+hint.addEventListener('click', () => {
+    hint.hidden = true;
+    localStorage.setItem('bookmarkHintDismissed', '1');
+});
 </script>
 
 </body>
