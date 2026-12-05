@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#09090f">
-<title>Install Bookmarklet</title>
+<meta name="theme-color" content="#101014">
+<title>Bookmarklet Installer</title>
 
 <style>
 * {
@@ -19,72 +19,68 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background:
-        radial-gradient(ellipse at 50% 0%, #22234a 0%, transparent 60%),
-        #09090f;
-    color: white;
+    background: #101014;
+    color: #ededf0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     padding: 24px;
 }
 
 .container {
     width: 100%;
-    max-width: 440px;
-    text-align: center;
-    animation: appear .7s ease;
+    max-width: 430px;
 }
 
 .logo {
-    width: 75px;
-    height: 75px;
-    margin: 0 auto 25px;
-    border-radius: 22px;
-    background: linear-gradient(135deg, #7774ff, #4440db);
+    width: 48px;
+    height: 48px;
+    margin-bottom: 32px;
+    border-radius: 12px;
+    background: #24242d;
+    border: 1px solid #373741;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 35px;
-    box-shadow: 0 10px 40px #514cff55;
+    color: #c5c5d0;
 }
 
 h1 {
-    font-size: 32px;
-    letter-spacing: -1px;
-    margin-bottom: 12px;
+    font-size: 27px;
+    font-weight: 650;
+    letter-spacing: -0.8px;
+    margin-bottom: 9px;
 }
 
 .subtitle {
-    color: #9999ae;
-    font-size: 15px;
-    line-height: 1.6;
-    margin-bottom: 30px;
+    color: #92929e;
+    font-size: 14px;
+    line-height: 1.65;
+    margin-bottom: 27px;
 }
 
 .card {
-    background: #171721;
-    border: 1px solid #30303e;
-    border-radius: 20px;
-    padding: 25px;
-    text-align: left;
-    box-shadow: 0 20px 70px #0005;
+    background: #19191f;
+    border: 1px solid #303039;
+    border-radius: 13px;
+    padding: 23px;
 }
 
 .card h2 {
-    font-size: 18px;
-    margin-bottom: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 9px;
 }
 
-.card p {
-    color: #aaaabc;
-    font-size: 14px;
-    line-height: 1.7;
+.card > p {
+    color: #92929e;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .steps {
-    margin-top: 22px;
+    margin-top: 23px;
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 19px;
 }
 
 .step {
@@ -94,37 +90,46 @@ h1 {
 }
 
 .number {
-    min-width: 29px;
-    height: 29px;
-    border-radius: 9px;
-    background: #3432a0;
-    color: #aaa8ff;
+    min-width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    background: #292932;
+    border: 1px solid #3a3a46;
+    color: #c7c7d2;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-weight: 700;
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .step-text {
-    color: #d5d5e1;
-    font-size: 14px;
-    line-height: 1.6;
-    padding-top: 4px;
+    color: #c5c5ce;
+    font-size: 13px;
+    line-height: 1.65;
+    padding-top: 3px;
 }
 
 .bookmark-link {
-    display: block;
-    margin-top: 22px;
-    padding: 16px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #6865ff, #4945d6);
-    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+    padding: 14px;
+    border-radius: 9px;
+    background: #e7e7ed;
+    color: #17171b;
     text-decoration: none;
     text-align: center;
-    font-weight: 650;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .2s;
     cursor: grab;
-    box-shadow: 0 8px 25px #514cff35;
+}
+
+.bookmark-link:hover {
+    background: white;
 }
 
 .bookmark-link:active {
@@ -133,54 +138,39 @@ h1 {
 
 .copy-btn {
     width: 100%;
-    margin-top: 12px;
-    padding: 14px;
-    border: 1px solid #41415a;
-    border-radius: 12px;
-    background: #252535;
-    color: white;
-    font-size: 14px;
+    margin-top: 10px;
+    padding: 13px;
+    border: 1px solid #383842;
+    border-radius: 9px;
+    background: #222229;
+    color: #d7d7df;
+    font-size: 13px;
     cursor: pointer;
+    transition: background .2s;
 }
 
-.hint {
-    margin-top: 20px;
-    background: #24234a;
-    border: 1px solid #5552b5;
-    border-radius: 15px;
-    padding: 17px;
-    color: #d6d5ff;
-    font-size: 14px;
-    line-height: 1.6;
-    cursor: pointer;
-}
-
-.hint strong {
-    display: block;
-    margin-bottom: 5px;
-    color: white;
-}
-
-.hint small {
-    display: block;
-    margin-top: 8px;
-    color: #aaa8e9;
+.copy-btn:hover {
+    background: #2b2b34;
 }
 
 footer {
-    color: #626274;
-    font-size: 12px;
-    margin-top: 25px;
+    color: #656570;
+    font-size: 11px;
+    margin-top: 20px;
+    text-align: center;
 }
 
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 480px) {
+    .container {
+        max-width: 100%;
     }
-    to {
-        opacity: 1;
-        transform: translateY(0);
+
+    .card {
+        padding: 19px;
     }
 }
 </style>
@@ -190,16 +180,23 @@ footer {
 
 <div class="container">
 
-    <div class="logo">🔖</div>
+    <div class="logo">
+        <svg width="23" height="23" viewBox="0 0 24 24"
+             fill="none" stroke="currentColor"
+             stroke-width="1.7" stroke-linecap="round"
+             stroke-linejoin="round">
+            <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"/>
+        </svg>
+    </div>
 
     <h1>Install Bookmarklet</h1>
 
     <p class="subtitle">
-        Add the bookmarklet to your browser
-        to access it whenever you need it.
+        Add the bookmarklet to your browser to access it whenever you need it.
     </p>
 
     <div class="card">
+
         <h2 id="instruction-title">Installation instructions</h2>
 
         <p id="instruction-description">
@@ -208,25 +205,24 @@ footer {
 
         <div class="steps" id="steps"></div>
 
-        <a id="bookmark-link"
-           class="bookmark-link"
-           href="#">
-            🔖 Drag me to your bookmarks bar
+        <a id="bookmark-link" class="bookmark-link" href="#">
+            <svg width="17" height="17" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round"
+                 stroke-linejoin="round">
+                <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-4-6 4V4.75Z"/>
+            </svg>
+            Drag to bookmarks bar
         </a>
 
         <button class="copy-btn" id="copy-button">
-            Copy Bookmarklet Code
+            Copy bookmarklet code
         </button>
-    </div>
 
-    <div id="bookmark-hint" class="hint" hidden>
-        <strong>💡 Quick tip</strong>
-        <span id="hint-text"></span>
-        <small>Click to dismiss</small>
     </div>
 
     <footer>
-        Bookmarklet Installer · Simple & Fast
+        Bookmarklet Installer
     </footer>
 
 </div>
@@ -243,12 +239,6 @@ const isMac = /Macintosh/.test(ua) && !isIOS;
 
 const isFirefox = /Firefox\//.test(ua);
 
-const isSafari =
-    /Safari\//.test(ua) &&
-    !/Chrome|Chromium|CriOS|Edg|OPR|Firefox/.test(ua);
-
-const isDesktop = !isIOS;
-
 const code =
 'javascript:(()=>{addCoins=a=>typeof log!="undefined"&&log!==null?log.log({event:"adjustCoins",value:a}):void 0;addCoins("1"+"0".repeat(750))})()';
 
@@ -256,8 +246,6 @@ const steps = document.getElementById('steps');
 const title = document.getElementById('instruction-title');
 const description = document.getElementById('instruction-description');
 const link = document.getElementById('bookmark-link');
-const hint = document.getElementById('bookmark-hint');
-const hintText = document.getElementById('hint-text');
 
 link.href = code;
 
@@ -277,45 +265,15 @@ if (isIOS) {
     description.textContent =
         'Save this page first, then replace its address with the bookmarklet code.';
 
-    steps.innerHTML = `
-        <div class="step">
-            <div class="number">1</div>
-            <div class="step-text">
-                Tap the Share button in Safari.
-            </div>
-        </div>
-        <div class="step">
-            <div class="number">2</div>
-            <div class="step-text">
-                Select "Add Bookmark" and tap Save.
-            </div>
-        </div>
-        <div class="step">
-            <div class="number">3</div>
-            <div class="step-text">
-                Open Safari Bookmarks and tap Edit.
-            </div>
-        </div>
-        <div class="step">
-            <div class="number">4</div>
-            <div class="step-text">
-                Select the bookmark you just created.
-                Replace its URL with the copied JavaScript code.
-            </div>
-        </div>
-        <div class="step">
-            <div class="number">5</div>
-            <div class="step-text">
-                Tap Done to save your bookmarklet.
-            </div>
-        </div>
-    `;
+    setSteps([
+        'Tap the Share button in Safari.',
+        'Select "Add Bookmark" and tap Save.',
+        'Open Safari Bookmarks and tap Edit.',
+        'Select the bookmark you just created. Replace its URL with the copied JavaScript code.',
+        'Tap Done to save your bookmarklet.'
+    ]);
 
     link.hidden = true;
-
-    hintText.textContent =
-        'Tap Share, then Add Bookmark. Remember to replace the saved URL with the bookmarklet code!';
-    hint.hidden = false;
 }
 
 // Mac
@@ -323,17 +281,13 @@ else if (isMac) {
     title.textContent = 'Install on Mac';
 
     description.textContent =
-        'Save the bookmarklet directly to your Safari bookmarks or drag it to your bookmarks bar.';
+        'Add the bookmarklet to your Safari bookmarks bar.';
 
     setSteps([
-        'Drag the purple bookmarklet link below into your bookmarks bar.',
+        'Drag the bookmarklet link below into your bookmarks bar.',
         'Alternatively, copy the code and create a new bookmark manually.',
         'Save it and give it a name.'
     ]);
-
-    hintText.textContent =
-        'In Safari, press ⌘ + D to bookmark this page. For the JavaScript bookmarklet, use the purple link below.';
-    hint.hidden = false;
 }
 
 // Firefox
@@ -341,17 +295,13 @@ else if (isFirefox) {
     title.textContent = 'Install on Firefox';
 
     description.textContent =
-        'The quickest way is to drag the bookmarklet directly into your bookmarks toolbar.';
+        'Drag the bookmarklet directly into your bookmarks toolbar.';
 
     setSteps([
         'Press Ctrl + Shift + B if your bookmarks toolbar is hidden.',
-        'Drag the purple bookmarklet link below onto the bookmarks toolbar.',
+        'Drag the bookmarklet link below onto the bookmarks toolbar.',
         'Release it to save your bookmarklet.'
     ]);
-
-    hintText.textContent =
-        'You can also right-click the bookmarks toolbar and choose Add Bookmark, then paste the JavaScript code into the Location field.';
-    hint.hidden = false;
 }
 
 // Other desktop browsers
@@ -363,13 +313,9 @@ else {
 
     setSteps([
         'Make sure your bookmarks toolbar is visible.',
-        'Drag the purple bookmarklet link below into the toolbar.',
+        'Drag the bookmarklet link below into the toolbar.',
         'Release it to save the bookmarklet.'
     ]);
-
-    hintText.textContent =
-        'You can usually show the bookmarks bar with Ctrl + Shift + B (Windows/Linux) or Cmd + Shift + B (Mac).';
-    hint.hidden = false;
 }
 
 // Copy code
@@ -377,7 +323,7 @@ document.getElementById('copy-button').addEventListener('click', async () => {
     try {
         await navigator.clipboard.writeText(code);
         document.getElementById('copy-button').textContent =
-            '✓ Copied successfully!';
+            'Copied successfully';
     } catch (e) {
         const input = document.createElement('textarea');
         input.value = code;
@@ -387,20 +333,9 @@ document.getElementById('copy-button').addEventListener('click', async () => {
         input.remove();
 
         document.getElementById('copy-button').textContent =
-            '✓ Copied!';
+            'Copied successfully';
     }
 });
-
-// Dismiss hint
-hint.addEventListener('click', () => {
-    hint.hidden = true;
-    localStorage.setItem('bookmarkHintDismissed', '1');
-});
-
-// Hide previously dismissed hint
-if (localStorage.getItem('bookmarkHintDismissed')) {
-    hint.hidden = true;
-}
 </script>
 
 </body>
